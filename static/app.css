@@ -1,0 +1,277 @@
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: url('/static/images/rudn.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #e7e9ee;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Полупрозрачный слой поверх фона для лучшей читаемости */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 17, 21, 0.85);
+  z-index: -1;
+}
+
+.wrap {
+  padding: 18px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+h1 {
+  margin: 0 0 14px 0;
+  font-size: 24px;
+  font-weight: 650;
+  text-align: center;
+  letter-spacing: 1px;
+  background: linear-gradient(135deg, #e7e9ee 0%, #b7c7ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card {
+  background: rgba(18, 22, 34, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(35, 42, 61, 0.5);
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.lbl {
+  width: 120px;
+  color: #b9c0d0;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: right;
+}
+
+button.btn, button {
+  background: #1b2030;
+  color: #e7e9ee;
+  border: 1px solid #2a3146;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+button.btn:hover, button:hover {
+  background: #232a3d;
+  transform: translateY(-1px);
+  border-color: #3a4258;
+}
+
+.link {
+  color: #b7c7ff;
+  text-decoration: none;
+  border: 1px solid #2a3146;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #121622;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.link:hover {
+  background: #1b2030;
+  transform: translateY(-1px);
+  border-color: #3a4258;
+}
+
+.muted {
+  color: #b9c0d0;
+  font-size: 13px;
+  text-align: center;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.grid {
+  margin-top: 20px;
+  overflow: auto;
+  border: 1px solid #232a3d;
+  border-radius: 10px;
+  background: rgba(18, 22, 34, 0.95);
+  width: 100%;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1100px;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  background: #121622;
+  border-bottom: 1px solid #232a3d;
+  text-align: left;
+  font-size: 12px;
+  padding: 12px 10px;
+  color: #b9c0d0;
+  font-weight: 600;
+}
+
+tbody td {
+  border-bottom: 1px solid #1b2030;
+  padding: 10px;
+  font-size: 12px;
+  vertical-align: top;
+}
+
+select.sel {
+  width: 100%;
+  background: #0f1115;
+  color: #e7e9ee;
+  border: 1px solid #2a3146;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+pre.log {
+  margin-top: 16px;
+  background: rgba(15, 17, 21, 0.95);
+  border: 1px solid #232a3d;
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 120px;
+  max-height: 280px;
+  overflow: auto;
+  font-size: 12px;
+  color: #cfd6e6;
+  font-family: 'Courier New', monospace;
+}
+
+tr.saved td {
+  opacity: 0.65;
+  background: rgba(46, 204, 113, 0.1);
+}
+
+input[type="file"] {
+  background: #0f1115;
+  color: #e7e9ee;
+  border: 1px solid #2a3146;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  flex: 1;
+  min-width: 200px;
+}
+
+input[type="file"]::-webkit-file-upload-button {
+  background: #1b2030;
+  color: #e7e9ee;
+  border: 1px solid #2a3146;
+  border-radius: 6px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+/* Стили для статуса */
+#status {
+  font-size: 12px;
+  color: #b7c7ff;
+  background: rgba(27, 32, 48, 0.5);
+  padding: 4px 12px;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+/* Анимация для загрузки */
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+button:active {
+  transform: translateY(0px);
+}
+
+/* Для страницы unmatched */
+.wrap > .card {
+  max-width: 100%;
+  padding: 20px;
+}
+
+/* Центрирование содержимого */
+.text-center {
+  text-align: center;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+  .wrap {
+    padding: 10px;
+  }
+  
+  .card {
+    padding: 16px;
+  }
+  
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .lbl {
+    width: auto;
+    text-align: left;
+  }
+  
+  .actions {
+    justify-content: center;
+  }
+  
+  .top {
+    flex-direction: column;
+  }
+  
+  h1 {
+    font-size: 20px;
+  }
+}

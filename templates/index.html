@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Автоматизированный комплекс создания расписаний</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1>Автоматизированный комплекс формирования расписаний</h1>
+
+    <div class="card">
+      <div class="row">
+        <button id="btnNew">начать загрузку исходных файлов</button>
+        <div class="muted" id="status"></div>
+      </div>
+
+      <div class="row">
+        <label class="lbl">рун (xlsx)</label>
+        <input type="file" id="fileRun" accept=".xlsx">
+      </div>
+
+      <div class="row">
+        <label class="lbl">расписание (xlsx)</label>
+        <input type="file" id="fileSched" accept=".xlsx">
+      </div>
+
+      <div class="row">
+        <button id="btnBuild">построить черновик</button>
+        <a class="link" href="/unmatched">перейти к несопоставленным записям</a>
+        <a class="link" href="/download/timetable">скачать итоговое расписание</a>
+        <button id="btnAccuracy">получить оценку качества</button>
+      </div>
+
+      <div class="row">
+        <select id="teacherSelect">
+          <option value="">выбрать преподавателя</option>
+        </select>
+
+        <button id="btnDownloadTeacher">скачать расписание преподавателя</button>
+      </div>
+
+      <pre class="log" id="log"></pre>
+    </div>
+  </div>
+
+  <script src="/static/index.js"></script>
+</body>
+</html>
